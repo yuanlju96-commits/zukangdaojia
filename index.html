@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>足康到家 · 足下輕鬆，健康到家</title>
+<style>
+  :root {
+    --primary: #1a6b4f;
+    --deep: #145240;
+    --bg: #faf7f2;
+    --gold: #c17a3a;
+    --card: #ffffff;
+    --text: #2a2a2a;
+    --muted: #6b6b6b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang HK", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* ---- 容器：手機優先，桌面居中 ---- */
+  .wrap { max-width: 480px; margin: 0 auto; background: var(--bg); }
+
+  /* ---- Header ---- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--deep);
+    color: #fff;
+    padding: 14px 20px;
+    padding-bottom: calc(14px + env(safe-area-inset-top));
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand-left { display: flex; align-items: center; gap: 8px; }
+  .logo-placeholder {
+    font-weight: 700; font-size: 18px; color: #fff;
+    letter-spacing: 1px;
+    /* LOGO 佔位：之後替換為 <img src="logo.png" alt="足康到家"> */
+  }
+  nav { display: flex; gap: 4px; flex-wrap: nowrap; font-size: 14px; }
+  nav a {
+    color: #fff; text-decoration: none; padding: 8px 6px; font-size: 14px;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+
+  /* ---- Hero ---- */
+  .hero {
+    background: linear-gradient(180deg, #eef5ef 0%, #faf7f2 100%);
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  .hero h1 { font-size: 34px; color: var(--primary); font-weight: 800; margin-bottom: 8px; }
+  .hero .tagline { font-size: 17px; color: var(--deep); font-weight: 600; letter-spacing: 1px; margin-bottom: 14px; }
+  .hero .slogan {
+    display: inline-block; font-size: 18px; color: var(--text);
+    padding: 10px 18px; border: 1px solid var(--gold-line, #c17a3a); border-radius: 999px;
+    background: rgba(193,122,58,0.08); margin-bottom: 26px;
+  }
+  .btn-wa {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    background: #1fa855; color: #fff; text-decoration: none;
+    font-size: 18px; font-weight: 700; border: none; border-radius: 999px;
+    padding: 16px 28px; min-height: 48px; box-shadow: 0 4px 12px rgba(31,168,85,0.25);
+  }
+  .btn-wa:hover { filter: brightness(1.05); }
+  .btn-wa-sub { font-size: 14px; color: var(--muted); margin-top: 8px; display: block; text-align: center; }
+
+  /* ---- Section 通用 ---- */
+  section { padding: 36px 20px 28px; }
+  .sec-title { font-size: 24px; color: var(--deep); font-weight: 800; margin-bottom: 6px; }
+  .sec-sub { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
+
+  .card { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 12px; }
+
+  /* ---- 品牌介紹 ---- */
+  .intro-grid { display: grid; gap: 12px; }
+  .intro-item { display: flex; gap: 12px; align-items: flex-start; }
+  .intro-item .tick { color: var(--primary); font-weight: 900; }
+
+  /* ---- 服務地區 ---- */
+  .region { background: var(--card); border-radius: 16px; padding: 20px; margin-bottom: 12px; border: 1px solid #eee; }
+  .region h3 { font-size: 19px; margin-bottom: 8px; }
+  .region p { font-size: 15px; color: var(--muted); }
+
+  /* ---- 核心服務 ---- */
+  .price-list { display: grid; gap: 12px; }
+  .price-item {
+    background: var(--card); border-radius: 16px; padding: 18px 18px;
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  }
+  .price-item .left { display: flex; flex-direction: column; }
+  .price-item .name { font-size: 16px; font-weight: 700; color: var(--text); }
+  .price-item .desc { font-size: 13px; color: var(--muted); }
+  .price-item .amounts { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+  .price-item .amount {
+    font-size: 16px; font-weight: 800; color: var(--gold); white-space: nowrap; text-align: right;
+  }
+  .price-item .amount small { display: inline; font-size: 11px; color: var(--muted); margin-left: 2px; }
+
+  .badge-core {
+    display: inline-block; background: var(--primary); color: #fff; font-size: 12px;
+    padding: 3px 10px; border-radius: 999px; margin-left: 6px; vertical-align: middle;
+  }
+
+  /* ---- 其他服務 ---- */
+  .other-title { font-size: 18px; color: var(--deep); font-weight: 700; margin-top: 8px; }
+
+  /* ---- 上門費說明 ---- */
+  .fee-note { background: var(--card); border-radius: 16px; padding: 18px; border-left: 4px solid var(--gold); }
+  .fee-note p { font-size: 15px; color: var(--text); }
+  .fee-note .hint { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+  /* ---- 流程 ---- */
+  .steps { display: grid; gap: 16px; counter-reset: step; }
+  .step {
+    background: var(--card); border-radius: 16px; padding: 18px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .step .num {
+    width: 44px; height: 44px; min-width: 44px; border-radius: 50%;
+    background: var(--deep); color: #fff; font-weight: 800; font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step .body b { display: block; font-size: 16px; color: var(--deep); }
+  .step .body span { font-size: 13px; color: var(--muted); }
+
+  /* ---- FAQ ---- */
+  .faq { background: var(--card); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; }
+  .faq details { padding: 6px 0; }
+  .faq summary { font-weight: 700; font-size: 15px; cursor: pointer; color: var(--deep); }
+  .faq p { font-size: 15px; color: var(--text); }
+
+  /* ---- 聯絡區塊 ---- */
+  .contact { text-align: center; padding: 30px 20px; }
+  .contact .btn-wa { width: 100%; margin-top: 6px; }
+  .contact .tel {
+    display: block; margin-top: 14px; text-align: center;
+    font-size: 17px; color: var(--deep); text-decoration: none; font-weight: 700;
+  }
+
+  /* ---- Sticky 底部 ---- */
+  .sticky-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
+    background: var(--deep); color: #fff;
+    padding: 10px 16px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .sticky-bar a {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: #1fa855; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px;
+    border-radius: 999px; padding: 13px 16px; min-height: 44px; width: 100%;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    background: var(--deep); color: #eaf2ea; text-align: center;
+    padding: 26px 20px;
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  footer .brand { font-weight: 700; font-size: 17px; color: #fff; }
+  footer .slogan { font-size: 14px; margin-top: 6px; }
+  footer .phone { font-size: 14px; margin-top: 8px; }
+
+  @media (min-width: 520px) {
+    body { background: var(--bg); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Header -->
+  <header>
+    <div class="site-left">
+      <div class="logo-placeholder" aria-label="足康到家 LOGO 位置">足康到家</div>
+    </div>
+    <nav>
+      <a href="#service">服務</a>
+      <a href="#price">價格</a>
+      <a href="#flow">流程</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1>足康到家</h1>
+    <p class="tagline">足下輕鬆，健康到家</p>
+    <p class="slogan">你不用出門，我們上門服務。</p>
+    <a class="btn-wa" href="https://wa.me/85295564471?text=%E8%B6%B3%E5%BA%B7%E5%88%B0%E5%AE%B6%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E6%9C%8D%E5%8B%99">立即 WhatsApp 預約</a>
+    <p class="btn-wa-sub">WhatsApp 9556 4471</p>
+  </div>
+
+  <!-- 品牌介紹 -->
+  <section id="about">
+    <h2 class="sec-title">品牌介紹</h2>
+    <p class="sec-sub">專業上門足部護理 / 按摩服務</p>
+    <div class="card">
+      <p>足康到家是專業的上門足部護理 / 按摩品牌。我們自己接單、自己上門，不經中間人，服務更直接、品質更有保障。</p>
+      <div class="intro-grid" style="margin-top:16px;">
+        <div class="intro-item"><span class="tick">✓</span><span>自己接單，自己上門，服務全程有專人負責</span></div>
+        <div class="intro-item"><span class="tick">✓</span><span>提前預約，安排合適時間到府服務</span></div>
+        <div class="intro-item"><span class="tick">✓</span><span>注重衛生，專業工具，安心放心</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服務地區 -->
+  <section id="area">
+    <h2 class="sec-title">服務地區</h2>
+    <p class="sec-sub">香港、深圳兩地上門</p>
+    <div class="region">
+      <h3>🇭🇰 香港上門服務</h3>
+      <p>覆蓋香港各區，專業足部護理 / 按摩到府服務。</p>
+    </div>
+    <div class="region">
+      <h3>🇨🇳 深圳上門服務</h3>
+      <p>深圳各區上門，足康到家同樣為您服務。</p>
+    </div>
+  </section>
+
+  <!-- 核心服務 -->
+  <section id="price">
+    <h2 class="sec-title">核心服務</h2>
+    <p class="sec-sub">重點服務項目</p>
+    <div class="price-list">
+      <div class="price-item">
+        <div class="price-item-text">
+          <div class="name">🦶 足療養護</div>
+          <div class="desc">專業足部按摩養護</div>
+        </div>
+        <div class="amounts">
+          <div class="amount">HK$250<small>香港</small></div>
+          <div class="amount">¥175<small>深圳</small></div>
+        </div>
+      </div>
+      <div class="price-item">
+        <div class="price-item-text">
+          <div class="name">🪒 修腳護理 <span class="badge-core">按情況評估</span></div>
+          <div class="desc">灰指甲 · 甲溝炎 · 雞眼 · 嵌甲，按情況評估收費</div>
+        </div>
+        <div class="amounts">
+          <div class="amount">HK$500 起<small>香港</small></div>
+          <div class="amount">¥350 起<small>深圳</small></div>
+        </div>
+      </div>
+      <div class="price-item">
+        <div class="price-item-text">
+          <div class="name">💪 按摩／痛症護理</div>
+          <div class="desc">經絡疏通 · 舒緩不適</div>
+        </div>
+        <div class="amounts">
+          <div class="amount">HK$300–400/小時<small>香港</small></div>
+          <div class="amount">¥250/小時<small>深圳</small></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="other-title">其他服務</h3>
+    <div class="price-list">
+      <div class="price-item">
+        <div class="price-item-text">
+          <div class="name">🧠 頭療按摩</div>
+          <div class="desc">頭部放鬆 · 安神助眠</div>
+        </div>
+        <div class="amounts">
+          <div class="amount">HK$350 起<small>香港</small></div>
+          <div class="amount">¥250 起<small>深圳</small></div>
+        </div>
+      </div>
+      <div class="price-item">
+        <div class="price-item-text">
+          <div class="name">👂 採耳護理</div>
+          <div class="desc">耳道清潔 · 放鬆舒緩</div>
+        </div>
+        <div class="amounts">
+          <div class="amount">HK$200<small>香港</small></div>
+          <div class="amount">¥125<small>深圳</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 上門費說明 -->
+    <div class="fee-note">
+      <p><b>上門費說明：</b>基本上門費按地區收取，下單時可再協商。</p>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section id="flow">
+    <h2 class="sec-title">服務流程</h2>
+    <p class="sec-sub">三步完成預約</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><div class="body"><b>WhatsApp 預約</b><span>告知項目／地區／時間</span></div></div>
+      <div class="step"><div class="num">2</div><div class="body"><b>確認</b><span>溝通上門費與細節</span></div></div>
+      <div class="step"><div class="num">3</div><div class="body"><b>師傅準時上門</b><span>專業工具 · 注重衛生</span></div></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <h2 class="sec-title">常見問題</h2>
+    <p class="sec-sub">FAQ</p>
+    <div class="faq">
+      <details open>
+        <summary>服務範圍？</summary>
+        <p>香港及深圳上門服務。</p>
+      </details>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>如何預約？</summary>
+        <p>WhatsApp 95564471 直接聯絡。</p>
+      </details>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>上門費怎麼算？</summary>
+        <p>基本上門費按地區收取，下單時可再協商。</p>
+      </details>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>需要準備什麼？</summary>
+        <p>一個安靜空間即可，其餘交給我們。</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- 聯絡 -->
+  <section id="contact">
+    <h2 class="sec-title">聯絡我們</h2>
+    <div class="contact">
+      <a class="btn-wa" href="https://wa.me/85295564471?text=%E8%B6%B3%E5%BA%B7%E5%88%B0%E5%AE%B6%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E6%9C%8D%E5%8B%99">WhatsApp 9556 4471</a>
+      <a class="tel" href="tel:+85295564471">📞 +852 9556 4471</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="brand">
+      <div class="logo-placeholder" aria-label="足康到家 LOGO 位置">足康到家</div>
+    </div>
+    <p class="slogan">© 2026 足康到家 · 足下輕鬆，健康到家</p>
+    <p class="phone">WhatsApp 9556 4471 · +852 9556 4471</p>
+  </footer>
+
+</div>
+
+<!-- 底部 Sticky -->
+<div class="sticky-bar">
+  <a href="https://wa.me/85295564471?text=%E8%B6%B3%E5%BA%B7%E5%88%B0%E5%AE%B6%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E6%9C%8D%E5%8B%99">立即 WhatsApp 預約</a>
+</div>
+
+</body>
+</html>
