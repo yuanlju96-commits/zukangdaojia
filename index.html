@@ -146,7 +146,15 @@
     display: inline-block; margin-top: 12px; padding: 8px 18px;
     border: 1px solid var(--gold); border-radius: 999px;
     font-size: 15px; color: var(--deep); font-weight: 600;
+    cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent;
   }
+  .contact .wechat:active { background: rgba(193,122,58,0.15); }
+  .toast {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%) translateY(-80px);
+    background: var(--deep); color: #fff; padding: 12px 22px; border-radius: 999px;
+    font-size: 14px; z-index: 200; transition: transform .3s; pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
 
   /* ---- Sticky 底部 ---- */
   .sticky-bar {
@@ -344,7 +352,7 @@
     <div class="contact">
       <a class="btn-wa" href="https://wa.me/85295564471?text=%E8%B6%B3%E5%BA%B7%E5%88%B0%E5%AE%B6%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E6%9C%8D%E5%8B%99">WhatsApp 9556 4471</a>
       <a class="tel" href="tel:+85295564471">📞 +852 9556 4471</a>
-      <span class="wechat">💬 微信：EC15035672838</span>
+      <span class="wechat" onclick="copyWechat()">💬 微信：EC15035672838（點擊複製）</span>
     </div>
   </section>
 
@@ -359,10 +367,38 @@
 
 </div>
 
+<div class="toast" id="toast"></div>
+
 <!-- 底部 Sticky -->
 <div class="sticky-bar">
   <a href="https://wa.me/85295564471?text=%E8%B6%B3%E5%BA%B7%E5%88%B0%E5%AE%B6%EF%BC%8C%E6%88%91%E6%83%B3%E9%A0%90%E7%B4%84%E6%9C%8D%E5%8B%99">立即 WhatsApp 預約</a>
 </div>
 
+<script>
+function copyWechat() {
+  var id = 'EC15035672838';
+  var done = function () {
+    var t = document.getElementById('toast');
+    t.textContent = '✅ 微信 ID 已複製，請打開微信搜尋添加';
+    t.classList.add('show');
+    setTimeout(function () { t.classList.remove('show'); }, 2500);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(id).then(done, function () { fallbackCopy(id, done); });
+  } else {
+    fallbackCopy(id, done);
+  }
+}
+function fallbackCopy(text, done) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  done();
+}
+</script>
 </body>
 </html>
